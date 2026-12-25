@@ -185,7 +185,7 @@ MARKER_REGEX='^.*(//|#|--|<!--|/\*)[[:space:]]*Implements:[[:space:]]*(FR|NFR|AC
 scan_markers() {
   local hits_file
   hits_file=$(mktemp)
-  trap "rm -f '$hits_file'" RETURN
+  trap 'rm -f "$hits_file"' RETURN
 
   if command -v rg >/dev/null 2>&1 && [ -z "${PDEQ_FORCE_GREP:-}" ]; then
     local rg_args=()
@@ -572,7 +572,7 @@ echo ""
 
 echo "[5/9] Marker scan + slug validation..."
 markers_tsv=$(mktemp)
-trap "rm -f '$markers_tsv'" EXIT
+trap 'rm -f "$markers_tsv"' EXIT
 scan_markers > "$markers_tsv" || true
 
 # Phase 5 + 6 combined: any marker citing a slug not in $defined_slugs is orphan/retired.
@@ -628,7 +628,7 @@ echo ""
 echo "[7/9] Code Map validation..."
 # Exempt slugs from phase 8 coverage.
 unimplemented_slugs_file=$(mktemp)
-trap "rm -f '$markers_tsv' '$unimplemented_slugs_file'" EXIT
+trap 'rm -f "$markers_tsv" "$unimplemented_slugs_file"' EXIT
 
 if [ -d "$ENGINEERING_DIR" ]; then
   while IFS= read -r -d '' spec; do

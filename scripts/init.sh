@@ -230,7 +230,7 @@ _materialize_commands() {
 # CLAUDE.md when claude is dropped — see below). Files claimed by another
 # enabled harness with the same filename are left alone.
 _cleanup_removed_harnesses() {
-  local known_harnesses=($PDEQ_KNOWN_HARNESSES)
+  read -r -a known_harnesses <<< "$PDEQ_KNOWN_HARNESSES"
   local lane lane_dir h fname is_enabled needed_filename
   # Build the set of filenames that ARE still needed by enabled harnesses.
   local needed=()
@@ -272,8 +272,9 @@ _cleanup_removed_harnesses() {
         # wrapper with nothing below the import; if any non-blank content follows,
         # preserve it and warn (never delete consumer content — see
         # FR-harness-agnostic-removed-harness-cleaned).
-        if [[ "$kh" == "claude" ]] && head -n 1 "$target" 2>/dev/null \
-             | grep -qE '^@.*\.pdeq.*/(AGENTS|CLAUDE)\.md$'; then
+        local first_line
+        first_line=$(head -n 1 "$target" 2>/dev/null || true)
+        if [[ "$kh" == "claude" ]] && [[ "$first_line" =~ ^@.*\.pdeq.*/(AGENTS|CLAUDE)\.md$ ]]; then
           local extra_content
           extra_content=$(tail -n +2 "$target" 2>/dev/null | grep -cvE '^[[:space:]]*$' || true)
           if [[ "$extra_content" -eq 0 ]]; then
@@ -379,6 +380,7 @@ _rel_depth() {
   echo "${ups%/}"
 }
 
+# shellcheck disable=SC2034  # consumed by sourced consumer scripts
 REL_TO_GIT_ROOT="$(_rel_depth "$INSTALL_DIR" "$GIT_ROOT")"
 
 # ---------------------------------------------------------------------------
@@ -585,7 +587,7 @@ SEED_SCRIPT="$PDEQ_PATH/scripts/seed-project-md.sh"
 [[ -f "$SEED_SCRIPT" ]] || SEED_SCRIPT="$GIT_ROOT/scripts/seed-project-md.sh"
 if [[ -f "$SEED_SCRIPT" ]]; then
   out="$("$SEED_SCRIPT" "$OPT_SPECS_ROOT" 2>&1)" || true
-  if echo "$out" | grep -q "Created project.md"; then
+  if grep -q "Created project.md" <<< "$out"; then
     green "Created project.md (orientation file)"
     ((CREATED++))
   else

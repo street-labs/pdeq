@@ -90,9 +90,9 @@ DELETED_FILES=()
 # ─── Output helpers ─────────────────────────────────────────────────────────
 
 if [[ "$OPT_JSON" == "0" ]] && [[ -t 1 ]]; then
-  G='\033[0;32m'; Y='\033[0;33m'; R='\033[0;31m'; N='\033[0m'
+  G='\033[0;32m'; Y='\033[0;33m'; N='\033[0m'
 else
-  G=''; Y=''; R=''; N=''
+  G=''; Y=''; N=''
 fi
 
 # Each helper ends in an `if` (not `[[ … ]] && printf`) so it always returns 0.
@@ -139,14 +139,14 @@ sync_dir() {
   done
 
   if [[ "$OPT_PRUNE" == "1" ]]; then
-    local dangling f
+    local f
     # Match either everything or just the requested glob — bash glob in
     # nullglob-equivalent style via a guard inside the loop.
     for f in "$dest_dir"/*; do
       [[ ! -L "$f" ]] && continue
       if [[ -n "$glob" ]]; then
         case "$(basename "$f")" in
-          $glob) ;;
+          "$glob") ;;
           *) continue ;;
         esac
       fi

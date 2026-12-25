@@ -189,7 +189,7 @@ echo ""
 # ─── Summary ───────────────────────────────────────────────────────────────
 if [ -n "$PDEQ_ALLOW_DRIFT" ] && [ ${#suppressed[@]} -gt 0 ]; then
   echo "PDEQ_ALLOW_DRIFT=1 active — suppressed ${#suppressed[@]} structural block(s):"
-  printf '  - %s\n' $(printf '%s\n' "${suppressed[@]}" | sort -u)
+  printf '%s\n' "$(printf '%s\n' "${suppressed[@]}" | sort -u | sed 's/^/  - /')"
   echo "  These would block the commit without the override."
   exit 0
 fi
