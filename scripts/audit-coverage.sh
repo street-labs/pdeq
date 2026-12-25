@@ -65,7 +65,7 @@ fi
 # Capture python output to temp file so we can read it in the current shell
 # (avoiding subshell issues with while-read pipelines)
 tmpout=$(mktemp)
-trap "rm -f '$tmpout'" EXIT
+trap 'rm -f "$tmpout"' EXIT
 
 set +e
 ROOT="$ROOT" INDEX="$INDEX" PDEQ_CONFIG="$PDEQ_CONFIG_PATH" PDEQ_ALLOW_DRIFT="$PDEQ_ALLOW_DRIFT" \

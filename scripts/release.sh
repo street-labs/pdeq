@@ -47,7 +47,8 @@ git tag -a "$tag" -m "pdeq ${ver}"
 git push origin "$tag"
 
 echo "release: verifying remote..."
-if ! git ls-remote --tags origin "refs/tags/${tag}" | grep -q .; then
+lsremote=$(git ls-remote --tags origin "refs/tags/${tag}" 2>/dev/null || true)
+if [ -z "$lsremote" ]; then
   echo "release: FAILED to verify ${tag} on remote." >&2
   exit 1
 fi

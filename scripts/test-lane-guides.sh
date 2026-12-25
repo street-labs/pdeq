@@ -51,7 +51,7 @@ ensure_ajv() {
 # Must NOT be called via command substitution (cd would land in a subshell).
 mkfixture() {
   FIXTURE_DIR=$(mktemp -d -t pdeq-lg-fix-XXX)
-  cd "$FIXTURE_DIR"
+  cd "$FIXTURE_DIR" || exit 1
   git init -q
   ln -s "$PDEQ_REPO" .pdeq
 }

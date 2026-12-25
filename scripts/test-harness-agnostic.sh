@@ -55,7 +55,7 @@ awk '/^```shell$/{p=1;next} /^```$/{p=0} p' "$MIG_04" > "$MIG_SH"
 # subsequent rm/echo commands mutate the live source tree.
 mkfixture() {
   FIXTURE_DIR=$(mktemp -d -t pdeq-fix-XXX)
-  cd "$FIXTURE_DIR"
+  cd "$FIXTURE_DIR" || exit 1
   git init -q
   ln -s "$PDEQ_REPO" .pdeq
 }
@@ -480,7 +480,7 @@ header "Pdeq self-host"
 record_skip "TC-harness-agnostic-self-host-migrate-clean" "release-tag-time operational step; mutating the live pdeq checkout is out of scope for the smoke runner"
 
 # ─── Summary ─────────────────────────────────────────────────────────────
-cd "$PDEQ_REPO"
+cd "$PDEQ_REPO" || exit 1
 rm -f "$MIG_SH"
 
 printf '\n\033[1m── Summary ──\033[0m\n'
