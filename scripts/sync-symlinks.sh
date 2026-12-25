@@ -145,8 +145,10 @@ sync_dir() {
     for f in "$dest_dir"/*; do
       [[ ! -L "$f" ]] && continue
       if [[ -n "$glob" ]]; then
+        # $glob is a caller-supplied glob pattern (e.g. *.md), not a literal.
+        # shellcheck disable=SC2254
         case "$(basename "$f")" in
-          "$glob") ;;
+          $glob) ;;
           *) continue ;;
         esac
       fi
