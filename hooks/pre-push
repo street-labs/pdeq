@@ -28,6 +28,13 @@ fi
 
 "$REPO/scripts/audit-traceability.sh"
 
+# Shell-layer regression gate: script behavior changed by a lint fix must be
+# caught before push, not by CI. The migrations E2E suite runs in ~4s and
+# covers sync-symlinks/migrate semantics.
+if [ -x "$REPO/engineering/apps/cli/tests/migrations/run-all.sh" ]; then
+  PDEQ_REPO_ROOT="$REPO" "$REPO/engineering/apps/cli/tests/migrations/run-all.sh" >/dev/null
+fi
+
 INDEX_FILE="${PDEQ_INDEX_FILE:-index.md}"
 if [ -f "$REPO/$INDEX_FILE" ] && ! git -C "$REPO" diff --quiet -- "$INDEX_FILE"; then
   echo ""
