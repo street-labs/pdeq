@@ -144,6 +144,34 @@ test_exclude_optional() {
   assert_exit_code 1 "$code" "exclude: absent list behaves as before (macOS blocks)" || return 1
 }
 
+# ── laneAudit.vocabulary — project platform vocabulary (shared specs only) ─
+test_vocabulary_blocks_shared() {
+  local root out code; root="$(new_fixture)"
+  printf '{ "platforms": ["ios"], "laneAudit": { "vocabulary": ["sheet", "footer", "tab bar"] } }\n' > "$root/pdeq.json"
+  printf '# C\n- The result is presented as a sheet.\n- The screen shows a footer.\n' > "$root/product/c.md"
+  out="$(run_audit "$root")"; code=$?; rm -rf "$root"
+  assert_exit_code 1 "$code" "vocabulary: blocks in shared spec" || return 1
+  assert_contains "$out" "sheet" "vocabulary: sheet flagged" || return 1
+  assert_contains "$out" "footer" "vocabulary: footer flagged" || return 1
+}
+
+test_vocabulary_shared_only() {
+  local root out code; root="$(new_fixture)"
+  printf '{ "platforms": ["ios"], "laneAudit": { "vocabulary": ["sheet"] } }\n' > "$root/pdeq.json"
+  printf '# Supp\n- On iOS the detail is presented as a sheet.\n' > "$root/product/ios/c.md"
+  out="$(run_audit "$root")"; code=$?; rm -rf "$root"
+  assert_exit_code 0 "$code" "vocabulary: supplement passes" || return 1
+}
+
+test_vocabulary_absent_no_op() {
+  local root out code; root="$(new_fixture)"
+  # No vocabulary key — a sheet mention alone must not block (no built-in defaults).
+  printf '{ "platforms": ["ios"] }\n' > "$root/pdeq.json"
+  printf '# C\n- The result is presented as a sheet.\n' > "$root/product/c.md"
+  out="$(run_audit "$root")"; code=$?; rm -rf "$root"
+  assert_exit_code 0 "$code" "vocabulary: absent key is a no-op" || return 1
+}
+
 # ── Escape hatch ───────────────────────────────────────────────────────────
 test_escape_hatch_demotes() {
   local root out code; root="$(new_fixture)"
@@ -159,6 +187,7 @@ main() {
     test_presentation_blocks test_construction_blocks \
     test_platform_blocks_base_but_not_supplement \
     test_platform_default_names_block test_vendor_config_blocks \
+    test_vocabulary_blocks_shared test_vocabulary_shared_only test_vocabulary_absent_no_op \
     test_clean_passes test_incidental_passes \
     test_downstream_design_blocks \
     test_downstream_eng_definition_blocks_reference_passes \

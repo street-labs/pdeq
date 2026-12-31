@@ -25,7 +25,7 @@ try:
     with open(sys.argv[1]) as f:
         data = json.load(f)
     la = data.get('laneAudit') or {}
-    keys = sys.argv[2].split(',') if len(sys.argv) > 2 and sys.argv[2] else ('vendors','protocols','platforms','libraries')
+    keys = sys.argv[2].split(',') if len(sys.argv) > 2 and sys.argv[2] else ('vendors','protocols','platforms','libraries','vocabulary')
     terms = []
     for key in keys:
         terms.extend(la.get(key) or [])

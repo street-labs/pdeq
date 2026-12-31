@@ -93,6 +93,10 @@ tech_terms="React|TypeScript|Shiki|Vite|SwiftUI|AppKit|tree-sitter|Zustand|Tailw
 construction_extra=$(read_lane_terms "libraries,protocols,vendors")
 platform_extra=$(read_lane_terms "platforms")
 libraries_extra=$(read_lane_terms "libraries")
+# Platform interaction/layout vocabulary (FR-lane-discipline-vocabulary-terms):
+# project-declared surface words (sheet, footer, tab bar, ...) — no built-in
+# defaults. Scanned in top-level (shared) product specs only, below.
+vocabulary_extra=$(read_lane_terms "vocabulary")
 
 if [ ! -d "$PRODUCT_DIR" ]; then
   echo "product/ directory not found."
@@ -125,6 +129,11 @@ if [ -n "$product_base" ]; then
   while IFS= read -r file; do
     [ -z "$file" ] && continue
     scan_class "\b($platform_pat)" "$file" "platform:as-product" "i"
+    # Project-declared platform vocabulary — shared specs must stay surface-neutral.
+    # Implements: FR-lane-discipline-vocabulary-terms
+    if [ -n "$vocabulary_extra" ]; then
+      scan_class "\b($vocabulary_extra)" "$file" "platform:vocabulary"
+    fi
   done <<< "$product_base"
 fi
 echo ""
