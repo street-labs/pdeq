@@ -229,7 +229,15 @@ scan_markers() {
       css|scss)
         open_token='/*' ;;
       *)
-        continue ;;  # Unknown extension — skip (ignored by scan).
+        # Extensionless shell scripts (e.g. hooks/pre-commit): honor a shell
+        # shebang so their markers are machine-detected. Everything else is
+        # skipped (ignored by scan).
+        if head -n 1 "$file" 2>/dev/null | grep -qE '^#!.*(sh|bash|zsh)'; then
+          open_token='#'
+        else
+          continue
+        fi
+        ;;
     esac
 
     # Verify the actual marker open-token matches the file-kind rule.
@@ -689,8 +697,11 @@ if [ -n "$defined_slugs" ]; then
       continue
     fi
     # Uncovered. Compute grace delta.
-    # Find the product spec file that defines this slug.
-    product_spec=$(grep -lP "\`${slug}\`" "$PRODUCT_DIR"/*.md 2>/dev/null | head -n 1 || true)
+    # Find the product spec file that defines this slug. Fixed-string grep (-F),
+    # not -P: BSD grep (macOS, where the pre-commit hook runs) rejects -P and
+    # silently no-ops here, skipping the grace check that Linux CI enforces —
+    # the exact macOS/CI divergence that broke the PR-43 CI job.
+    product_spec=$(grep -lF "\`${slug}\`" "$PRODUCT_DIR"/*.md 2>/dev/null | head -n 1 || true)
     if [ -z "$product_spec" ]; then
       continue  # Shouldn't happen — defined_slugs came from product/
     fi

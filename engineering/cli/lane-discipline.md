@@ -120,7 +120,7 @@ if [ -x "$REPO/scripts/audit-structure.sh" ]; then
 fi
 ```
 
-Under the hook's `set -e`, the absence of `|| true` is what makes a non-zero exit abort the commit — the exact inverse of the `audit-lanes.sh` line directly above it. `PDEQ_ALLOW_DRIFT=1` reaches the script through the environment (the hook does not special-case it), and the script's own suppression logic demotes the block. A missing script skips cleanly (partial-install tolerance). Realizes `FR-lane-discipline-blocking-at-commit`. Because the hook file is extensionless, its `# Implements:` marker is not machine-scanned (same limitation noted for the warn-only step); coverage is proven by QA fixtures, and the Code Map row stays `planned`.
+Under the hook's `set -e`, the absence of `|| true` is what makes a non-zero exit abort the commit — the exact inverse of the `audit-lanes.sh` line directly above it. `PDEQ_ALLOW_DRIFT=1` reaches the script through the environment (the hook does not special-case it), and the script's own suppression logic demotes the block. A missing script skips cleanly (partial-install tolerance). Realizes `FR-lane-discipline-blocking-at-commit`. The hook file is extensionless; as of pdeq 0.16.0 the marker scan detects shell shebangs in extensionless files, so the marker is machine-scanned and the Code Map row is `implemented`.
 
 ### Config schema additions
 
@@ -238,7 +238,7 @@ Authoritative planned code locations for every FR defined in `product/lane-disci
 | FR-lane-discipline-structured-output | AGENTS.md | implemented |
 | FR-lane-discipline-term-suggestions | AGENTS.md | implemented |
 | FR-lane-discipline-review-in-workflow | pdeq-rules/commands/pdeq-kickoff.md | implemented |
-| FR-lane-discipline-backstop-at-commit | hooks/pre-commit | planned |
+| FR-lane-discipline-backstop-at-commit | hooks/pre-commit:39 | implemented |
 | FR-lane-discipline-update-seeds-config | migrations/0.5.0.md | implemented |
 | FR-lane-discipline-update-reviews-specs | migrations/0.5.0.md | implemented |
 | FR-lane-discipline-content-class-check | scripts/audit-structure.sh:scan_class | implemented |
@@ -246,7 +246,7 @@ Authoritative planned code locations for every FR defined in `product/lane-disci
 | FR-lane-discipline-blocking-escape-hatch | scripts/audit-structure.sh:record | implemented |
 | FR-lane-discipline-content-class-precision | scripts/lib/lane-scan.sh:pcre_scan | implemented |
 | FR-lane-discipline-downstream-scan | scripts/audit-structure.sh | implemented |
-| FR-lane-discipline-blocking-at-commit | hooks/pre-commit | planned |
+| FR-lane-discipline-blocking-at-commit | hooks/pre-commit:48 | implemented |
 | FR-lane-discipline-exclude-terms | scripts/lib/lane-scan.sh:pcre_scan | implemented |
 | FR-lane-discipline-jev-triage | scripts/audit-lanes.sh | implemented |
 | FR-lane-discipline-jev-failsafe | scripts/audit-lanes.sh | implemented |
@@ -254,4 +254,4 @@ Authoritative planned code locations for every FR defined in `product/lane-disci
 
 Layer-2 rows point at Markdown prompt/agent files; their inline markers use the `<!-- Implements: <slug> -->` form. Layer-1 rows point at shell and use `# Implements: <slug>`.
 
-**Note on `FR-lane-discipline-backstop-at-commit`.** Its only realization is the warn-only step added to `hooks/pre-commit`, which carries a `# Implements:` marker. But the traceability marker scan is extension-indexed and skips extensionless files, so the hook marker is not machine-detected — the same reason the pre-existing `FR-code-mapping-audit-scan` hook marker is absent from the index Code column. The row is therefore kept `planned` (marking it `implemented` would fail phase-7 validation, which requires a *scanned* marker). Coverage is verified by QA `TC-lane-discipline-hook-warn-only` instead. The decorative hook marker is retained to document intent.
+**Note on `FR-lane-discipline-backstop-at-commit`.** Its only realization is the warn-only step in `hooks/pre-commit`, which carries a `# Implements:` marker. Earlier pdeq releases skipped extensionless files in the marker scan, so this marker was invisible to the audit and the row was kept `planned`; the 0.16 shebang detection made the marker machine-scanned and the row is now `implemented`. On hosts where the audit previously used `grep -P` to locate the defining product spec (GNU-only), the grace check silently skipped on macOS and only fired on Linux CI — fixed in the same change by using fixed-string grep.
