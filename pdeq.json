@@ -1,5 +1,5 @@
 {
-  "pdeqVersion": "0.15.0",
+  "pdeqVersion": "0.16.0",
   "specsRoot": ".",
   "codeRoot": ".",
   "platforms": [
@@ -12,7 +12,9 @@
   ],
   "selfHost": true,
   "temporalAudit": {
-    "exclude": ["\\bphase [0-9IVX]+\\b"]
+    "exclude": [
+      "\\bphase [0-9IVX]+\\b"
+    ]
   },
   "laneAudit": {
     "vendors": [],
