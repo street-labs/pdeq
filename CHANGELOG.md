@@ -6,6 +6,12 @@ All notable changes to pdeq are documented here. The format is based on
 (lineage-breaking) release ships a matching migration under `migrations/<version>.md`;
 run `/pdeq-migrate` (or `/pdeq-update`) to advance a project.
 
+## [0.16.0] — 2026-09-28
+
+### Added
+- **Project platform vocabulary check (`laneAudit.vocabulary`).** A per-project term list in `pdeq.json` for platform interaction/layout vocabulary — surface words like `sheet`, `footer`, `tab bar` — scanned at blocking strength in top-level (shared) product specs by `scripts/audit-structure.sh` (category `platform:vocabulary`), and warn-only by the lexical backstop. Deliberately config-driven with no built-in defaults: a surface word is bleed in one project and a domain noun in another, so each project declares its own. Supplements (`product/<platform>/x.md`) may legitimately name their host's surface words and are exempt. Realizes `FR-lane-discipline-vocabulary-terms`.
+- Advisory migration `migrations/0.16.0.md` (`breaking: false`) — mechanically a no-op; the check is opt-in configuration.
+
 ## [0.15.0] — 2026-09-28
 
 ### Added
