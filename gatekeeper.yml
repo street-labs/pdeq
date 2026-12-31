@@ -1,0 +1,50 @@
+# Street Labs merge gate - local checks run by @gatekeeper from a clean
+# checkout of the PR merged with current main. Translates every job in
+# .github/workflows/ci.yml so the workflow can be retired once this config
+# proves out on a real merge.
+#
+# Checks run sequentially (`sh -c` at repo root, any non-zero exit blocks).
+# pdeq's suites need only bash + python3 + git + ripgrep (the rg fallback in
+# scripts/audit-traceability.sh degrades to grep on hosts without ripgrep, but
+# CI installs it, so the gate requires it too to keep gate/CI parity).
+
+checks:
+  # --- ci.yml: audits job ---
+  - name: Traceability audit (strict)
+    run: ./scripts/audit-traceability.sh --check
+    timeout: 600
+
+  - name: Lane-discipline lexical backstop
+    run: ./scripts/audit-lanes.sh
+    timeout: 600
+
+  - name: Lane-discipline blocking structural check
+    run: ./scripts/audit-structure.sh
+    timeout: 600
+
+  # PDEQ_ALLOW_DRIFT=1: pdeq's own coverage matrices need updating.
+  # Remove this override once all features with code have terminal coverage.
+  - name: QA coverage audit (CI)
+    run: PDEQ_ALLOW_DRIFT=1 ./scripts/audit-coverage.sh --check
+    timeout: 600
+
+  # --- ci.yml: tests job ---
+  - name: Migrations suite
+    run: ./engineering/apps/cli/tests/migrations/run-all.sh
+    timeout: 600
+
+  - name: Code-mapping suite
+    run: ./engineering/apps/cli/tests/code-mapping/run-all.sh
+    timeout: 600
+
+  - name: Implement suite
+    run: ./engineering/apps/cli/tests/implement/run-all.sh
+    timeout: 600
+
+  - name: Lane-discipline regression
+    run: ./engineering/apps/cli/tests/lane-discipline/regression-coffee-auth.sh
+    timeout: 600
+
+  - name: Lane-discipline structural check (Layer 1b)
+    run: ./engineering/apps/cli/tests/lane-discipline/test-structure.sh
+    timeout: 600
