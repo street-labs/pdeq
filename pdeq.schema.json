@@ -76,7 +76,7 @@
     "laneAudit": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Project-specific red-flag terms for the lane-discipline lexical backstop (scripts/audit-lanes.sh). Each array EXTENDS (never replaces) the built-in default term list, so configuring a project's own vocabulary adds to the shipped guard rather than silencing it. Terms are matched as literal, word-boundary alternatives against product specs. The category split is for self-documentation and mirrors the agent lane-review taxonomy; the deterministic audit greps the union of all four. Omit entirely to use only the built-in defaults. Realizes FR-lane-discipline-project-terms.",
+      "description": "Project-specific red-flag terms for the lane-discipline lexical backstop (scripts/audit-lanes.sh). Each array EXTENDS (never replaces) the built-in default term list, so configuring a project's own vocabulary adds to the shipped guard rather than silencing it. Terms are matched as literal, word-boundary alternatives against product specs. The category split is for self-documentation and mirrors the agent lane-review taxonomy; the deterministic audit greps the union of all categories (including `vocabulary`, which is consulted by the blocking shared-spec check and the warn-only backstop). Omit entirely to use only the built-in defaults. Realizes FR-lane-discipline-project-terms.",
       "properties": {
         "vendors": {
           "type": "array",
@@ -95,6 +95,12 @@
           "description": "Host or platform names that should not be treated as the product itself in a shared product spec.",
           "items": { "type": "string" },
           "examples": [["CLI", "BFF"]]
+        },
+        "vocabulary": {
+          "type": "array",
+          "description": "Platform interaction/layout vocabulary (surface words like sheet, footer, tab bar) that must not appear in a platform-neutral (top-level) product spec. Scanned at blocking strength in shared specs only; no built-in defaults — every term is project-declared.",
+          "items": { "type": "string" },
+          "examples": [["sheet", "footer", "tab bar", "sf symbol"]]
         },
         "libraries": {
           "type": "array",
@@ -210,6 +216,7 @@
         "vendors": ["Square", "Toast"],
         "protocols": ["OAuth", "PKCE"],
         "platforms": ["CLI", "BFF"],
+        "vocabulary": ["sheet", "footer"],
         "libraries": ["Vapor", "argument-parser"]
       },
       "laneGuides": {
