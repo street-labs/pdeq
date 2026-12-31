@@ -45,6 +45,15 @@ A shared spec must genuinely be shared; single-platform content is a placement e
 
 - **Shared specs are genuinely platform-neutral** `FR-spec-structure-shared-neutral`: A top-level (shared) product spec must describe behavior that holds across platforms. A shared spec that specifies behavior existing on only one platform is mis-placed: the platform-specific behavior belongs in a platform supplement, and any presentation or technical specifics belong in the design or engineering lanes. The mechanism that detects in-spec bleed is owned by the lane-discipline feature (see `lane-discipline.md`); this requirement states that mis-placement is a structural error, not merely a stylistic one.
 
+### The Shared/Delta Pattern
+
+When a feature spans platforms, the graph splits into a shared baseline and per-platform deltas. The pattern is the same in every lane, with one lane-specific nuance for design.
+
+- **Platform supplements are deltas, not copies** `FR-spec-structure-shared-delta-contract`: A shared product spec stays platform-neutral and owns the cross-platform behavior. A platform-specific product supplement lives at `product/<platform>/<feature>.md`, references the shared spec, and states only the behavior that is new or changed on that platform — it never restates shared requirements, shared acceptance criteria, or the shared spec's prose. A supplement that duplicates shared content is a structural error the same way a duplicate top-level spec is.
+- **Design deltas author from a shared design baseline** `FR-spec-structure-design-baseline`: A project may maintain a shared design baseline — the design-system contract: brand tokens (color, typography, spacing roles) and the primitives built on them (components, patterns, their usage rules). The baseline lives in the design lane as a shared (non-platform) spec and is the vocabulary every platform design spec authors from. Per-platform design specs are deltas: they reference the baseline's tokens and primitives and specify only platform-specific divergence (native controls, platform conventions, layout differences), never restating the primitive contract itself.
+
+The pattern keeps one authoritative statement per behavior. When shared behavior changes, only the shared spec changes; the deltas inherit automatically, and a delta that contradicts the baseline is a review finding.
+
 ### Lane-Context Guarantee
 
 The constraints of a lane are loaded before writing in that lane, on every harness.
@@ -65,6 +74,8 @@ These are the testable conditions that define "done." QA writes test cases again
 - [ ] **A new presentation routes under the existing spec** `AC-spec-structure-presentation-routed`: A request that is a new platform or presentation of an existing feature produces design and engineering specs hung off the existing product spec and does not create a new top-level product spec.
 - [ ] **Overlap is surfaced before minting** `AC-spec-structure-overlap-surfaced`: A request whose proposed requirements materially overlap an existing product spec has that overlap surfaced, and the work is folded into the existing spec, before any new spec is created.
 - [ ] **A mis-placed shared spec is flagged** `AC-spec-structure-shared-neutral-flagged`: A top-level product spec that specifies behavior existing on only one platform is flagged as mis-placed rather than accepted as a shared baseline.
+- [ ] **A copying supplement is flagged** `AC-spec-structure-supplement-delta-only`: A platform product supplement that restates requirements or prose from its shared spec is flagged as a structural error rather than accepted.
+- [ ] **A design delta authors from the baseline** `AC-spec-structure-design-delta-from-baseline`: A platform design spec that defines its own tokens or re-specifies primitives covered by the shared design baseline is flagged; it should reference the baseline and specify only divergence.
 - [ ] **The lane role is loaded before authoring** `AC-spec-structure-lane-context-loaded`: Authoring or modifying a spec in a lane is preceded by loading that lane's role definition into the authoring context, verifiably and independently of whether the harness auto-loads it.
 - [ ] **No identifier-remap tooling exists** `AC-spec-structure-no-remap-tooling`: The feature ships no command or mode that renames, remaps, or provisionally stages requirement identifiers; a structural error caught after identifiers have propagated is handled by the existing manual retire-and-remint convention, not by new tooling.
 
@@ -74,6 +85,6 @@ These are the testable conditions that define "done." QA writes test cases again
 
 ## Dependencies
 
-- The kickoff workflow hosts the structural triage gate, the overlap check, and the lane-context guarantee as steps in its flow.
+- The kickoff workflow hosts the structural triage gate, the overlap check, the port mode (branch 3), and the lane-context guarantee as steps in its flow.
 - The lane-discipline feature (`lane-discipline.md`) owns the deterministic mechanism that detects design, engineering, and platform bleed within a spec; this feature states that such bleed and mis-placement are *structural* errors and routes work to the correct lane, but it does not re-specify the detection mechanism.
 - Per-lane role definitions (the charters that govern each lane) are the artifacts the lane-context guarantee loads before authoring.

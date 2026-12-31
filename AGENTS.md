@@ -49,7 +49,8 @@ Specs use a **folder convention** to indicate platform:
 |---|---|
 | `product/<feature>.md` | **Shared product spec** — platform-neutral requirements. |
 | `product/<platform>/<feature>.md` | **Platform-specific product requirements** that supplement the shared spec. |
-| `design/<platform>/<feature>.md` | **Platform design spec** — all design specs are per-platform. There is no shared base design spec. |
+| `design/<platform>/<feature>.md` | **Platform design spec** — a *delta*: references the shared design baseline's tokens and primitives and specifies only platform-specific divergence. |
+| `design/designsystem.md` (or equivalent) | **Shared design baseline** — the design-system contract: brand tokens and the primitives built on them. Not a per-platform spec; every platform design spec authors from it. |
 | `engineering/<platform>/<feature>.md` | **Platform engineering spec** — all engineering specs are per-platform. |
 | `qa/<platform>/<feature>.md` | **Platform QA test plan** — all QA specs are per-platform. |
 
@@ -64,7 +65,7 @@ Examples:
 
 **Product specs** live at the top level of `product/`. They describe *what* the feature does in platform-neutral terms. If a platform introduces requirements not covered by the shared spec, create a platform-specific supplement in `product/<platform>/`.
 
-**Design, engineering, and QA specs** always live in platform subfolders. There is no "base" design, engineering, or QA spec — these are inherently platform-specific because the UI, tech stack, and test infrastructure differ per platform.
+**Design, engineering, and QA specs** live in platform subfolders. The one exception is the **shared design baseline**: a design-system spec (brand tokens + primitive contract) may live as a shared, non-platform file in `design/`. Per-platform design specs are deltas that author from that baseline — they reference its tokens and primitives and specify only divergence, never restating the primitive contract.
 
 When porting an existing feature to a new platform:
 1. The shared product spec usually needs no changes (it's already platform-neutral).

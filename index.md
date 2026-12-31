@@ -158,6 +158,8 @@ This file maps every requirement slug to all files that define or reference it. 
 | FR-code-mapping-audit-coverage | FR | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md | scripts/audit-traceability.sh:686 |
 | FR-code-mapping-audit-coverage-blocks | FR | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md | scripts/audit-traceability.sh:686 |
 | FR-code-mapping-audit-coverage-grace | FR | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md | scripts/audit-traceability.sh:314, scripts/audit-traceability.sh:686 |
+| FR-code-mapping-spec-only-unimplemented | FR | product/code-mapping.md | pdeq-rules/commands/pdeq-kickoff.md, engineering/cli/code-mapping.md, qa/cli/code-mapping.md | pdeq-rules/commands/pdeq-kickoff.md:149 |
+| FR-code-mapping-grace-spec-touching | FR | product/code-mapping.md | pdeq-rules/commands/pdeq-kickoff.md, engineering/cli/code-mapping.md, qa/cli/code-mapping.md | pdeq-rules/commands/pdeq-kickoff.md:149 |
 | FR-code-mapping-audit-escape-hatch | FR | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md | scripts/audit-traceability.sh:718 |
 | FR-code-mapping-audit-qa-status-evidence | FR | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md | scripts/audit-traceability.sh:460 |
 | FR-code-mapping-index-code-locations | FR | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md | scripts/audit-traceability.sh:340 |
@@ -172,6 +174,8 @@ This file maps every requirement slug to all files that define or reference it. 
 | AC-code-mapping-stale-planned-path-rejected | AC | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md |  |
 | AC-code-mapping-uncovered-warns | AC | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md |  |
 | AC-code-mapping-uncovered-blocks | AC | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md |  |
+| AC-code-mapping-spec-only-stamped | AC | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md |  |
+| AC-code-mapping-grace-spec-touching | AC | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md |  |
 | AC-code-mapping-acknowledged-unimplemented | AC | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md |  |
 | AC-code-mapping-multi-slug-counted | AC | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md |  |
 | AC-code-mapping-marker-scope-enforced | AC | product/code-mapping.md | engineering/cli/code-mapping.md, qa/cli/code-mapping.md | scripts/audit-traceability.sh:605 |
@@ -326,13 +330,13 @@ This file maps every requirement slug to all files that define or reference it. 
 | AC-lane-discipline-vocabulary-blocks | AC | product/lane-discipline.md | qa/cli/lane-discipline.md |  |
 | AC-lane-discipline-vocabulary-shared-only | AC | product/lane-discipline.md | qa/cli/lane-discipline.md |  |
 | FR-lane-discipline-vocabulary-terms | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, pdeq.schema.json, qa/cli/lane-discipline.md | migrations/0.16.0.md:8, scripts/audit-structure.sh:133 |
-| FR-lane-discipline-review-in-workflow | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | pdeq-rules/commands/pdeq-kickoff.md:174 |
-| FR-lane-discipline-severity | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | AGENTS.md:460 |
-| FR-lane-discipline-structural-review | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | AGENTS.md:460 |
-| FR-lane-discipline-structured-output | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | AGENTS.md:460 |
-| FR-lane-discipline-taxonomy | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | AGENTS.md:460 |
-| FR-lane-discipline-term-suggestions | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | AGENTS.md:460 |
-| FR-lane-discipline-two-layer | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | pdeq-rules/commands/pdeq-kickoff.md:174 |
+| FR-lane-discipline-review-in-workflow | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | pdeq-rules/commands/pdeq-kickoff.md:189 |
+| FR-lane-discipline-severity | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | AGENTS.md:461 |
+| FR-lane-discipline-structural-review | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | AGENTS.md:461 |
+| FR-lane-discipline-structured-output | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | AGENTS.md:461 |
+| FR-lane-discipline-taxonomy | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | AGENTS.md:461 |
+| FR-lane-discipline-term-suggestions | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | AGENTS.md:461 |
+| FR-lane-discipline-two-layer | FR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md | pdeq-rules/commands/pdeq-kickoff.md:189 |
 | NFR-lane-discipline-advisory-review | NFR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md |  |
 | NFR-lane-discipline-backcompat | NFR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md |  |
 | NFR-lane-discipline-deterministic-backstop | NFR | product/lane-discipline.md | engineering/cli/lane-discipline.md, qa/cli/lane-discipline.md |  |
@@ -358,9 +362,9 @@ This file maps every requirement slug to all files that define or reference it. 
 | TC-lane-discipline-update-review-no-edit | TC | qa/cli/lane-discipline.md |  |  |
 | TC-lane-discipline-slug-not-flagged | TC | qa/cli/lane-discipline.md |  |  |
 | FR-lane-guides-config | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md, pdeq.schema.json |  |
-| FR-lane-guides-distinct-from-standing | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | AGENTS.md:544 |
-| FR-lane-guides-framework-surfaces | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | AGENTS.md:544, design/AGENTS.md:127, engineering/AGENTS.md:216, product/AGENTS.md:85, qa/AGENTS.md:134, roadmap/AGENTS.md:137 |
-| FR-lane-guides-harness-agnostic | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | AGENTS.md:544, design/AGENTS.md:127, engineering/AGENTS.md:216, product/AGENTS.md:85, qa/AGENTS.md:134, roadmap/AGENTS.md:137 |
+| FR-lane-guides-distinct-from-standing | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | AGENTS.md:545 |
+| FR-lane-guides-framework-surfaces | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | AGENTS.md:545, design/AGENTS.md:127, engineering/AGENTS.md:216, product/AGENTS.md:85, qa/AGENTS.md:134, roadmap/AGENTS.md:137 |
+| FR-lane-guides-harness-agnostic | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | AGENTS.md:545, design/AGENTS.md:127, engineering/AGENTS.md:216, product/AGENTS.md:85, qa/AGENTS.md:134, roadmap/AGENTS.md:137 |
 | FR-lane-guides-installer-no-stub | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | scripts/init.sh:325 |
 | FR-lane-guides-installer-validates | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | scripts/init.sh:325 |
 | FR-lane-guides-migration-advisory | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md, migrations/0.14.0.md | migrations/0.14.0.md:8 |
@@ -369,14 +373,14 @@ This file maps every requirement slug to all files that define or reference it. 
 | FR-lane-guides-migration-scans | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md, migrations/0.14.0.md | migrations/0.14.0.md:8 |
 | FR-lane-guides-missing-non-fatal | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | design/AGENTS.md:127, engineering/AGENTS.md:216, product/AGENTS.md:85, qa/AGENTS.md:134, roadmap/AGENTS.md:137, scripts/init.sh:325 |
 | FR-lane-guides-paths-relative-to-specsroot | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md, pdeq.schema.json |  |
-| FR-lane-guides-per-lane-context | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | AGENTS.md:544 |
+| FR-lane-guides-per-lane-context | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | AGENTS.md:545 |
 | FR-lane-guides-project-local | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md |  |
 | FR-lane-guides-reinstall-reconciles | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | scripts/init.sh:325 |
 | FR-lane-guides-status-reports | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | pdeq-rules/commands/pdeq-status.md:45 |
 | FR-lane-guides-unknown-lane-rejected | FR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md, pdeq.schema.json |  |
 | NFR-lane-guides-cheap-read | NFR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | design/AGENTS.md:127, engineering/AGENTS.md:216, product/AGENTS.md:85, qa/AGENTS.md:134, roadmap/AGENTS.md:137 |
 | NFR-lane-guides-no-new-deps | NFR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | scripts/init.sh:325 |
-| NFR-lane-guides-survives-template-update | NFR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | AGENTS.md:544 |
+| NFR-lane-guides-survives-template-update | NFR | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md | AGENTS.md:545 |
 | AC-lane-guides-agent-reads | AC | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md |  |
 | AC-lane-guides-installer-no-stub | AC | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md |  |
 | AC-lane-guides-installer-warns | AC | product/lane-guides.md | engineering/cli/lane-guides.md, qa/cli/lane-guides.md |  |
@@ -423,16 +427,20 @@ This file maps every requirement slug to all files that define or reference it. 
 | AC-spec-structure-lane-context-loaded | AC | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md |  |
 | AC-spec-structure-no-remap-tooling | AC | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md |  |
 | AC-spec-structure-overlap-surfaced | AC | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md |  |
+| AC-spec-structure-design-delta-from-baseline | AC | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md |  |
+| AC-spec-structure-supplement-delta-only | AC | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md |  |
 | AC-spec-structure-presentation-routed | AC | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md |  |
 | AC-spec-structure-shared-neutral-flagged | AC | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md |  |
 | AC-spec-structure-triage-announced | AC | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md |  |
 | AC-spec-structure-update-in-place | AC | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md |  |
-| FR-spec-structure-existing-scan | FR | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md | pdeq-rules/commands/pdeq-kickoff.md:26 |
-| FR-spec-structure-lane-context | FR | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md | pdeq-rules/commands/pdeq-kickoff.md:81 |
+| FR-spec-structure-existing-scan | FR | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md | pdeq-rules/commands/pdeq-kickoff.md:33 |
+| FR-spec-structure-lane-context | FR | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md | pdeq-rules/commands/pdeq-kickoff.md:88 |
 | FR-spec-structure-manifestation-routing | FR | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md |  |
 | FR-spec-structure-overlap-check | FR | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md |  |
-| FR-spec-structure-shared-neutral | FR | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md | AGENTS.md:118 |
-| FR-spec-structure-triage-classification | FR | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md | pdeq-rules/commands/pdeq-kickoff.md:26 |
+| FR-spec-structure-design-baseline | FR | product/spec-structure.md | AGENTS.md, engineering/cli/spec-structure.md, qa/cli/spec-structure.md | pdeq-rules/commands/pdeq-kickoff.md:122, pdeq-rules/commands/pdeq-kickoff.md:26 |
+| FR-spec-structure-shared-delta-contract | FR | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md | pdeq-rules/commands/pdeq-kickoff.md:26, pdeq-rules/commands/pdeq-kickoff.md:99 |
+| FR-spec-structure-shared-neutral | FR | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md | AGENTS.md:119 |
+| FR-spec-structure-triage-classification | FR | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md | pdeq-rules/commands/pdeq-kickoff.md:33 |
 | NFR-spec-structure-harness-neutral | NFR | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md |  |
 | NFR-spec-structure-prevention-first | NFR | product/spec-structure.md | engineering/cli/spec-structure.md, qa/cli/spec-structure.md |  |
 | TC-lane-discipline-content-clean | TC | qa/cli/lane-discipline.md |  |  |
@@ -473,9 +481,9 @@ This file maps every requirement slug to all files that define or reference it. 
 | TC-lane-discipline-jev-off-unchanged | TC | qa/cli/lane-discipline.md |  |  |
 | TC-lane-discipline-jev-low-confidence | TC | qa/cli/lane-discipline.md |  |  |
 | TC-lane-discipline-jev-structure-unaffected | TC | qa/cli/lane-discipline.md |  |  |
-| FR-conformance-actionable | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:497, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:73 |
-| FR-conformance-advisory | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:497, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:132 |
-| FR-conformance-complements | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:497, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:132 |
+| FR-conformance-actionable | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:498, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:73 |
+| FR-conformance-advisory | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:498, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:132 |
+| FR-conformance-complements | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:498, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:132 |
 | FR-conformance-jev-slice | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | scripts/alignment-check.sh:21 |
 | FR-conformance-jev-classify | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | scripts/alignment-check.sh:21 |
 | FR-conformance-jev-escalate | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | scripts/alignment-check.sh:22 |
@@ -486,18 +494,18 @@ This file maps every requirement slug to all files that define or reference it. 
 | AC-conformance-jev-drift | AC | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md |  |
 | AC-conformance-jev-failsafe | AC | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md |  |
 | AC-conformance-jev-no-default-calls | AC | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md |  |
-| FR-conformance-evidence | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:497, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:40 |
-| FR-conformance-four-quadrant | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:497, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:57 |
-| FR-conformance-fulfilled | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:497, pdeq-rules/commands/pdeq-conform.md:57 |
-| FR-conformance-incorrect | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:497, pdeq-rules/commands/pdeq-conform.md:57 |
+| FR-conformance-evidence | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:498, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:40 |
+| FR-conformance-four-quadrant | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:498, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:57 |
+| FR-conformance-fulfilled | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:498, pdeq-rules/commands/pdeq-conform.md:57 |
+| FR-conformance-incorrect | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:498, pdeq-rules/commands/pdeq-conform.md:57 |
 | FR-conformance-per-platform | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:17 |
 | FR-conformance-requirement-scope | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:28 |
 | FR-conformance-seeded | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:28 |
-| FR-conformance-single-verdict | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:497, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:57 |
-| FR-conformance-summary | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:497, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:73 |
-| FR-conformance-temporal-specs | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:497, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:40 |
-| FR-conformance-undocumented | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:497, pdeq-rules/commands/pdeq-conform.md:57 |
-| FR-conformance-unfulfilled | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:497, pdeq-rules/commands/pdeq-conform.md:57 |
+| FR-conformance-single-verdict | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:498, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:57 |
+| FR-conformance-summary | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:498, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:73 |
+| FR-conformance-temporal-specs | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:498, pdeq-rules/commands/pdeq-conform.md:1, pdeq-rules/commands/pdeq-conform.md:40 |
+| FR-conformance-undocumented | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:498, pdeq-rules/commands/pdeq-conform.md:57 |
+| FR-conformance-unfulfilled | FR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md | AGENTS.md:498, pdeq-rules/commands/pdeq-conform.md:57 |
 | NFR-conformance-precision | NFR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md |  |
 | NFR-conformance-uncertainty | NFR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md |  |
 | NFR-conformance-verifiable | NFR | product/conformance.md | engineering/cli/conformance.md, qa/cli/conformance.md |  |
@@ -538,6 +546,8 @@ This file maps every requirement slug to all files that define or reference it. 
 | FR-living-spec-temporal-audit-exemptions | FR | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md | scripts/audit-temporal.sh:12 |
 | FR-living-spec-kickoff-temporal-check | FR | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
 | FR-living-spec-template-guidance | FR | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
+| FR-living-spec-spec-only-blocking | FR | product/living-spec-discipline.md | pdeq-rules/commands/pdeq-kickoff.md, engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
+| FR-living-spec-present-tense-prose | FR | product/living-spec-discipline.md | pdeq-rules/commands/pdeq-kickoff.md, engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
 | NFR-living-spec-deterministic-audit | NFR | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
 | NFR-living-spec-low-noise | NFR | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
 | NFR-living-spec-roadmap-lightweight-default | NFR | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
@@ -549,6 +559,8 @@ This file maps every requirement slug to all files that define or reference it. 
 | AC-living-spec-temporal-in-kickoff | AC | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
 | AC-living-spec-roadmap-not-scanned | AC | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
 | AC-living-spec-template-has-guidance | AC | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
+| AC-living-spec-spec-only-blocking-ran | AC | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
+| AC-living-spec-open-questions-present-tense | AC | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
 | AC-living-spec-exclude-removes-patterns | AC | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
 | AC-living-spec-include-adds-patterns | AC | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
 | AC-living-spec-patterns-full-replacement | AC | product/living-spec-discipline.md | engineering/cli/living-spec-discipline.md, qa/cli/living-spec-discipline.md |  |
@@ -613,21 +625,21 @@ This file maps every requirement slug to all files that define or reference it. 
 | TC-coverage-audit-no-code-passes | TC | qa/cli/coverage-audit.md |  |  |
 | TC-coverage-audit-non-fr-ignored | TC | qa/cli/coverage-audit.md |  |  |
 | FR-project-orientation-file | FR | product/project-orientation.md | engineering/cli/project-orientation.md | scripts/init.sh:582, scripts/seed-project-md.sh:78 |
-| FR-project-orientation-living | FR | product/project-orientation.md | engineering/cli/project-orientation.md | AGENTS.md:530 |
-| FR-project-orientation-standing-spec | FR | product/project-orientation.md | engineering/cli/project-orientation.md | AGENTS.md:530 |
-| FR-project-orientation-standing-manifest | FR | product/project-orientation.md | engineering/cli/project-orientation.md | pdeq-rules/commands/pdeq-kickoff.md:179 |
-| FR-project-orientation-session-read | FR | product/project-orientation.md | engineering/cli/project-orientation.md | AGENTS.md:530 |
-| FR-project-orientation-kickoff-maintains | FR | product/project-orientation.md | engineering/cli/project-orientation.md | pdeq-rules/commands/pdeq-kickoff.md:179 |
+| FR-project-orientation-living | FR | product/project-orientation.md | engineering/cli/project-orientation.md | AGENTS.md:531 |
+| FR-project-orientation-standing-spec | FR | product/project-orientation.md | engineering/cli/project-orientation.md | AGENTS.md:531 |
+| FR-project-orientation-standing-manifest | FR | product/project-orientation.md | engineering/cli/project-orientation.md | pdeq-rules/commands/pdeq-kickoff.md:194 |
+| FR-project-orientation-session-read | FR | product/project-orientation.md | engineering/cli/project-orientation.md | AGENTS.md:531 |
+| FR-project-orientation-kickoff-maintains | FR | product/project-orientation.md | engineering/cli/project-orientation.md | pdeq-rules/commands/pdeq-kickoff.md:194 |
 | FR-project-orientation-status-surfaces | FR | product/project-orientation.md | engineering/cli/project-orientation.md | pdeq-rules/commands/pdeq-status.md:36 |
 | FR-project-orientation-migration-seeds | FR | product/project-orientation.md | engineering/cli/project-orientation.md | scripts/seed-project-md.sh:78 |
 | FR-project-orientation-migration-pares | FR | product/project-orientation.md | engineering/cli/project-orientation.md | migrations/0.12.0.md:8 |
 | NFR-project-orientation-no-new-folder | NFR | product/project-orientation.md | engineering/cli/project-orientation.md |  |
 | NFR-project-orientation-cheap-read | NFR | product/project-orientation.md | engineering/cli/project-orientation.md |  |
-| NFR-project-orientation-llm-maintained | NFR | product/project-orientation.md | engineering/cli/project-orientation.md | AGENTS.md:530 |
+| NFR-project-orientation-llm-maintained | NFR | product/project-orientation.md | engineering/cli/project-orientation.md | AGENTS.md:531 |
 | AC-project-orientation-fresh-install | AC | product/project-orientation.md | engineering/cli/project-orientation.md | scripts/init.sh:582 |
 | AC-project-orientation-migration-idempotent | AC | product/project-orientation.md | engineering/cli/project-orientation.md |  |
 | AC-project-orientation-manifest-resolves | AC | product/project-orientation.md | engineering/cli/project-orientation.md |  |
-| AC-project-orientation-kickoff-adds | AC | product/project-orientation.md | engineering/cli/project-orientation.md | pdeq-rules/commands/pdeq-kickoff.md:179 |
+| AC-project-orientation-kickoff-adds | AC | product/project-orientation.md | engineering/cli/project-orientation.md | pdeq-rules/commands/pdeq-kickoff.md:194 |
 | AC-project-orientation-migration-consolidates | AC | product/project-orientation.md | engineering/cli/project-orientation.md |  |
 | FR-implement-command | FR | product/implement.md | engineering/cli/implement.md, qa/cli/implement.md | pdeq-rules/commands/pdeq-implement.md:1 |
 | FR-implement-no-arg-default | FR | product/implement.md | engineering/cli/implement.md, qa/cli/implement.md | scripts/implement-context.sh:200 |

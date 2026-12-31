@@ -1,6 +1,6 @@
 ---
-product-hash: 256193cc07e7b5870b081d2ba69f0069333030f516ad94f5b6a4a6e525f6e66d
-product-slugs: [AC-living-spec-graduation-moves-content, AC-living-spec-roadmap-not-scanned, AC-living-spec-roadmap-slugs-exempt, AC-living-spec-roadmap-spec-sections, AC-living-spec-template-has-guidance, AC-living-spec-temporal-in-kickoff, AC-living-spec-temporal-patterns-detected, AC-living-spec-temporal-suggestions, FR-living-spec-kickoff-temporal-check, FR-living-spec-multi-phase-roadmap, FR-living-spec-roadmap-graduation, FR-living-spec-roadmap-slug-prefix, FR-living-spec-roadmap-supplements, FR-living-spec-template-guidance, FR-living-spec-temporal-audit-exemptions, FR-living-spec-temporal-audit-modes, FR-living-spec-temporal-audit-patterns, FR-living-spec-temporal-audit-rewording, NFR-living-spec-deterministic-audit, NFR-living-spec-low-noise, NFR-living-spec-roadmap-lightweight-default]
+product-hash: 4fc1c44a8d50cb63b574402d8366e54326578897a014293e78f0ab8d9f3dda66
+product-slugs: [AC-living-spec-exclude-removes-patterns, AC-living-spec-graduation-moves-content, AC-living-spec-include-adds-patterns, AC-living-spec-open-questions-present-tense, AC-living-spec-patterns-full-replacement, AC-living-spec-roadmap-not-scanned, AC-living-spec-roadmap-slugs-exempt, AC-living-spec-roadmap-spec-sections, AC-living-spec-spec-only-blocking-ran, AC-living-spec-template-has-guidance, AC-living-spec-temporal-in-kickoff, AC-living-spec-temporal-patterns-detected, AC-living-spec-temporal-suggestions, FR-living-spec-kickoff-temporal-check, FR-living-spec-multi-phase-roadmap, FR-living-spec-present-tense-prose, FR-living-spec-roadmap-graduation, FR-living-spec-roadmap-slug-prefix, FR-living-spec-roadmap-supplements, FR-living-spec-spec-only-blocking, FR-living-spec-template-guidance, FR-living-spec-temporal-audit-exemptions, FR-living-spec-temporal-audit-modes, FR-living-spec-temporal-audit-patterns, FR-living-spec-temporal-audit-rewording, NFR-living-spec-deterministic-audit, NFR-living-spec-low-noise, NFR-living-spec-roadmap-lightweight-default]
 ---
 # Living Spec Discipline — Test Plan
 
@@ -23,6 +23,8 @@ The temporal language audit script (`scripts/audit-temporal.sh`) and its integra
 | `AC-living-spec-temporal-in-kickoff` | `TC-living-spec-kickoff-runs-audit` | Not started |
 | `AC-living-spec-roadmap-not-scanned` | `TC-living-spec-roadmap-exempt-scan` | Not started |
 | `AC-living-spec-template-has-guidance` | `TC-living-spec-template-reminder` | Not started |
+| `AC-living-spec-open-questions-present-tense` | `TC-living-spec-open-questions-tense` | Not started |
+| `AC-living-spec-spec-only-blocking-ran` | `TC-living-spec-spec-only-blocking` | Not started |
 
 ## Test Cases
 
@@ -191,3 +193,15 @@ Tests for on-demand, CI, and kickoff integration modes.
 - **Traceability audit must still work**: Extending `audit-traceability.sh` to skip roadmap slugs should not break existing slug validation. Run the full traceability suite after the change.
 - **Kickoff workflow must still complete**: Adding the temporal audit to Step 4 should not break the kickoff flow if no findings are present, or if findings are present but non-blocking.
 - **Existing specs may have temporal language**: The initial run of the temporal audit on an existing pdeq project will likely find many violations. This is expected. The audit defaults to warn-only (does not block commits) until the project is cleaned up.
+
+## Spec-Only PR Rules (added with the shared/delta docs feature)
+
+### TC-living-spec-open-questions-tense (manual)
+> Covers `AC-living-spec-open-questions-present-tense`, `FR-living-spec-present-tense-prose`.
+Draft a spec whose Open Questions section says "whether X is supported — a future question" or "for now, assume Y". Run `./scripts/audit-temporal.sh`.
+- **Expect**: both phrasings are flagged as temporal language; after rewriting to "X is out of scope here" / "Y is the current assumption", the audit is clean.
+
+### TC-living-spec-spec-only-blocking (manual)
+> Covers `AC-living-spec-spec-only-blocking-ran`, `FR-living-spec-spec-only-blocking`.
+Run a spec-only kickoff (no code changes). Commit and observe the pre-commit temporal gate, and read the kickoff summary.
+- **Expect**: the blocking temporal audit runs on the spec-only change (findings would block the commit), and the kickoff summary reports the blocking-mode result (pass or findings), not only the advisory local run.
