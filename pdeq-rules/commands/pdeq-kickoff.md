@@ -21,6 +21,13 @@ Determine the target platform(s) for this request:
 
 If the request doesn't specify a platform, ask the user. For the current project, the active platforms are listed in the "Multi-Platform Support" section of AGENTS.md.
 
+**Port mode (branch 3 in detail).** When triage identifies a *port* (or any new presentation of an existing feature), the kickoff runs this mode:
+
+<!-- Implements: FR-spec-structure-shared-delta-contract, FR-spec-structure-design-baseline -->
+1. **Inventory the shared specs.** For each existing shared spec the port touches, decide whether the new platform introduces genuinely new behavior. If yes, that shared spec needs a `product/<platform>/<feature>.md` supplement (a *delta* — only new/changed behavior, referencing the base spec, never restating shared requirements or acceptance criteria). If no, skip the supplement entirely.
+2. **Flag content-class trips.** Run `./scripts/audit-structure.sh` against the drafted spec headers (or, at minimum, apply its content-class rules by hand): a shared spec must not name single-platform surfaces, and a product supplement must not carry design/engineering content. Report any trip before authoring continues.
+3. **Generate delta skeletons.** For each delta in the port, create the skeleton from the base spec: frontmatter stamped with the base spec's current `product-hash`/`product-slugs` (for downstream lanes), a reference line to the base spec, and empty requirement sections for the platform's divergences only. Design skeletons additionally reference the shared design baseline's token and primitive contract (see Step 2).
+
 ### B) Structural triage: what shape of work is this?
 
 <!-- Implements: FR-spec-structure-triage-classification, FR-spec-structure-existing-scan -->
@@ -89,6 +96,9 @@ Take on the product role, working in `product/`. Be explicit about whether this 
 
 For cross-platform work, always do the base spec first, then each platform variant. The variants are independent of each other, so a subagent-capable harness may do them concurrently.
 
+<!-- Implements: FR-spec-structure-shared-delta-contract -->
+Platform supplements produced here (whether in this kickoff or via port mode) are **deltas**: they reference the shared spec, state only new or changed behavior, and never restate shared requirements, shared acceptance criteria, or shared prose. A supplement that copies shared content is a structural error — flag it and strip it.
+
 Ensure all requirement slugs follow the format: `FR-<feature>-<slug>`, `NFR-<feature>-<slug>`, `AC-<feature>-<slug>`
 
 Before moving on, read back the product spec and verify it's complete. If the user's description was vague, the product agent should list open questions — present those to the user and resolve them before continuing.
@@ -108,6 +118,9 @@ Before moving on, read back the product spec and verify it's complete. If the us
 - **Platform-specific variant**: Tell the agent which base design spec to reference and have it create a platform-specific variant. The variant covers platform-specific UI/UX (e.g., native controls, platform conventions) and references the base spec for shared behavior.
 
 For cross-platform work, do the base design spec first, then each platform variant (independent — may run concurrently on a subagent-capable harness).
+
+<!-- Implements: FR-spec-structure-design-baseline -->
+**Author deltas from the shared design baseline.** If the project has a shared design baseline in `design/` (a design-system spec: brand tokens and the primitives built on them), every platform design spec authors from it: it uses the baseline's token and primitive vocabulary and specifies only platform divergence — never re-defining tokens or re-stating the primitive contract. If no baseline exists yet and this kickoff introduces reusable tokens or primitives, create the baseline as a shared (non-platform) design spec first, then author platform deltas against it.
 
 The design spec must address every requirement and user story. Reference specific requirement slugs.
 
@@ -133,6 +146,8 @@ Tell the engineering agent explicitly:
 
 - **Populate the Code Map section.** Every platform engineering spec must include a `## Code Map` table with one row per functional requirement. If no code exists yet, use `—` for the location and Status `planned`. If a requirement is deliberately deferred, Status `unimplemented` (exempts it from coverage warnings). See the template in `engineering/AGENTS.md`.
 - **Stamp `product-hash` and `product-slugs` frontmatter.** Recompute both from the current product spec every time the engineering spec is created or updated.
+<!-- Implements: FR-code-mapping-spec-only-unimplemented, FR-code-mapping-grace-spec-touching -->
+- **Stamp spec-only rows `unimplemented`, not `planned`.** If this kickoff writes specs but no code, every new Code Map row gets Status `unimplemented` from the first commit. The coverage grace window counts spec-touching commits, so `planned` rows on a multi-round spec-only PR can burn the grace period with no code to mark and trip the audit mid-PR. Rows flip to `planned`/`implemented` in the PR that starts implementation.
 
 Do NOT write code at this stage — only the technical spec.
 
@@ -178,7 +193,7 @@ These post-processing steps are independent — order among them does not matter
 8. **Maintain project.md standing-specs manifest** — If this kickoff created or updated any spec whose YAML frontmatter carries `standing: true`, ensure `project.md` exists at the specs root and add (or refresh) a row in its **Standing specs** table for each: columns are the spec's human-readable name, its lane-relative path (e.g. `engineering/cli/style-guide.md`), and the `governs:` one-liner copied from the spec's frontmatter. If a standing spec was retired in this kickoff, remove its row. Do not touch `project.md`'s authored sections (identity, platforms, stack, how to operate) in this step — those are maintained when the underlying facts change, not on every kickoff. If no `standing: true` spec was touched, skip this step.
    <!-- Implements: FR-project-orientation-standing-manifest, FR-project-orientation-kickoff-maintains, AC-project-orientation-kickoff-adds -->
 
-9. **Temporal language audit** <!-- Implements: FR-living-spec-kickoff-temporal-check --> — Run `./scripts/audit-temporal.sh` over newly created or updated specs. Report any findings (temporal/phasing language like "MVP", "phase 1", "V2", "iteration 2"). This is advisory (does not block kickoff). Findings should be moved to roadmap or rewritten in present tense before implementation.
+9. **Temporal language audit** <!-- Implements: FR-living-spec-kickoff-temporal-check --> — Run `./scripts/audit-temporal.sh` over newly created or updated specs. Report any findings (temporal/phasing language like "MVP", "phase 1", "V2", "iteration 2"). This is advisory at kickoff, but the blocking commit-time gate runs on push regardless — spec-only changes are not exempt (`FR-living-spec-spec-only-blocking`). Watch Open Questions sections especially: hedged phrasing like "a future question", "for now", or "a later addition" is temporal language (`FR-living-spec-present-tense-prose`) — rewrite as "is out of scope here" or "is the current assumption" before pushing.
 
 ### After the parallel batch completes:
 

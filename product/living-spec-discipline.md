@@ -58,6 +58,8 @@ The kickoff workflow and spec templates actively guide authors away from tempora
 
 - **Kickoff warns on temporal language** `FR-living-spec-kickoff-temporal-check`: During kickoff (Step 4, quality checks), the temporal language audit runs over newly created or updated specs, and any findings are reported before the kickoff completes. This catches phasing language at authoring time.
 - **Spec template guidance** `FR-living-spec-template-guidance`: The product spec template in `product/AGENTS.md` includes a brief note in the guidelines section reminding authors that specs describe current state and that forward-looking ideas belong in roadmap, not in the spec itself.
+- **Present-tense prose, including Open Questions** `FR-living-spec-present-tense-prose`: All authoritative spec prose is written in present tense describing current or planned-as-current state. Open Questions sections are a common violation site: hedged phrasings like "a future question", "for now", "a later addition", or "a future decision" are temporal language and are flagged like any other phasing language. An out-of-scope item is stated as "is out of scope here"; an assumption, as "is the current assumption".
+- **Spec-only changes are not audit-exempt** `FR-living-spec-spec-only-blocking`: A change that touches only spec markdown is subject to the same blocking audits as a code change — the temporal audit gates spec prose, not just code. A kickoff that only writes specs runs the temporal audit in its blocking (commit-time) mode before the work is pushed, not only in advisory mode locally.
 
 ## Non-Functional Requirements
 
@@ -80,6 +82,8 @@ These are the testable conditions that define "done."
 - [ ] **Temporal audit runs in kickoff** `AC-living-spec-temporal-in-kickoff`: The kickoff workflow (Step 4) runs the temporal audit over created/updated specs and reports findings before completion.
 - [ ] **Temporal audit does not scan roadmap** `AC-living-spec-roadmap-not-scanned`: Running the temporal audit does not flag content in `roadmap/` files.
 - [ ] **Spec template includes guidance** `AC-living-spec-template-has-guidance`: The product spec template in `product/AGENTS.md` includes a reminder about living-document discipline and directing future plans to roadmap.
+- [ ] **Hedged open-question phrasing is flagged** `AC-living-spec-open-questions-present-tense`: An Open Questions entry phrased as "a future question" or "for now" is flagged by the temporal audit and reworded in present tense.
+- [ ] **A spec-only kickoff runs the blocking audit** `AC-living-spec-spec-only-blocking-ran`: A kickoff that produced only spec markdown reports a blocking-mode temporal audit result (pass or findings) in its summary.
 
 ## Open Questions
 

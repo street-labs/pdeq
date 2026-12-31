@@ -1,6 +1,6 @@
 ---
-product-hash: 256193cc07e7b5870b081d2ba69f0069333030f516ad94f5b6a4a6e525f6e66d
-product-slugs: [AC-living-spec-graduation-moves-content, AC-living-spec-roadmap-not-scanned, AC-living-spec-roadmap-slugs-exempt, AC-living-spec-roadmap-spec-sections, AC-living-spec-template-has-guidance, AC-living-spec-temporal-in-kickoff, AC-living-spec-temporal-patterns-detected, AC-living-spec-temporal-suggestions, FR-living-spec-kickoff-temporal-check, FR-living-spec-multi-phase-roadmap, FR-living-spec-roadmap-graduation, FR-living-spec-roadmap-slug-prefix, FR-living-spec-roadmap-supplements, FR-living-spec-template-guidance, FR-living-spec-temporal-audit-exemptions, FR-living-spec-temporal-audit-modes, FR-living-spec-temporal-audit-patterns, FR-living-spec-temporal-audit-rewording, NFR-living-spec-deterministic-audit, NFR-living-spec-low-noise, NFR-living-spec-roadmap-lightweight-default]
+product-hash: 4fc1c44a8d50cb63b574402d8366e54326578897a014293e78f0ab8d9f3dda66
+product-slugs: [AC-living-spec-graduation-moves-content, AC-living-spec-open-questions-present-tense, AC-living-spec-roadmap-not-scanned, AC-living-spec-roadmap-slugs-exempt, AC-living-spec-roadmap-spec-sections, AC-living-spec-template-has-guidance, AC-living-spec-spec-only-blocking-ran, AC-living-spec-temporal-in-kickoff, AC-living-spec-temporal-patterns-detected, AC-living-spec-temporal-suggestions, FR-living-spec-kickoff-temporal-check, FR-living-spec-multi-phase-roadmap, FR-living-spec-present-tense-prose, FR-living-spec-roadmap-graduation, FR-living-spec-roadmap-slug-prefix, FR-living-spec-roadmap-supplements, FR-living-spec-spec-only-blocking, FR-living-spec-template-guidance, FR-living-spec-temporal-audit-exemptions, FR-living-spec-temporal-audit-modes, FR-living-spec-temporal-audit-patterns, FR-living-spec-temporal-audit-rewording, NFR-living-spec-deterministic-audit, NFR-living-spec-low-noise, NFR-living-spec-roadmap-lightweight-default]
 ---
 # Living Spec Discipline — Technical Spec
 
@@ -58,7 +58,8 @@ fi
 In `.pdeq/pdeq-rules/commands/pdeq-kickoff.md` Step 4, add to the parallel quality-check batch:
 
 ```
-8. **Temporal language audit** — Run `./scripts/audit-temporal.sh` over newly created or updated specs. Report findings. This is advisory (does not block kickoff).
+8. **Temporal language audit** — Run `./scripts/audit-temporal.sh` over newly created or updated specs. Report findings. This is advisory at kickoff, but the blocking commit-time gate runs on push regardless: spec-only changes are not exempt (`FR-living-spec-spec-only-blocking`). The kickoff summary reports the blocking-mode result.
+9. **Present-tense prose rule** (`FR-living-spec-present-tense-prose`) — Realized as guidance in the kickoff temporal-audit step and the product template guidance: Open Questions sections are the common violation site. Hedged phrasings ("a future question", "for now", "a later addition") are temporal language; rewrite as "is out of scope here" / "is the current assumption". No script change — the default pattern list already catches these wordings; this requirement names the convention authors must follow (`AC-living-spec-open-questions-present-tense`, `AC-living-spec-spec-only-blocking-ran`).
 ```
 
 ### Roadmap AGENTS.md update
@@ -198,3 +199,5 @@ Default: **blocks commits** when temporal language is detected. Projects can opt
 | FR-living-spec-temporal-audit-exemptions | scripts/audit-temporal.sh:75-80 | planned |
 | FR-living-spec-kickoff-temporal-check | .pdeq/pdeq-rules/commands/pdeq-kickoff.md:92 | planned |
 | FR-living-spec-template-guidance | product/AGENTS.md:130-135 | planned |
+| FR-living-spec-present-tense-prose | pdeq-rules/commands/pdeq-kickoff.md (Step 4 temporal audit step) | planned |
+| FR-living-spec-spec-only-blocking | pdeq-rules/commands/pdeq-kickoff.md (Step 4 temporal audit step) | planned |

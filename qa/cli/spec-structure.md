@@ -1,6 +1,6 @@
 ---
-product-hash: 1e3913b4db4bef89014a53a84ab542d96871cc6ee1f28ba6b33600682684d3e3
-product-slugs: [AC-spec-structure-lane-context-loaded, AC-spec-structure-no-remap-tooling, AC-spec-structure-overlap-surfaced, AC-spec-structure-presentation-routed, AC-spec-structure-shared-neutral-flagged, AC-spec-structure-triage-announced, AC-spec-structure-update-in-place, FR-spec-structure-existing-scan, FR-spec-structure-lane-context, FR-spec-structure-manifestation-routing, FR-spec-structure-overlap-check, FR-spec-structure-shared-neutral, FR-spec-structure-triage-classification, NFR-spec-structure-harness-neutral, NFR-spec-structure-prevention-first]
+product-hash: 2c7d568d155eea6c08d69ee5edc541ef9a3a9393fff64b43056c17c50ec36fe5
+product-slugs: [AC-spec-structure-design-delta-from-baseline, AC-spec-structure-lane-context-loaded, AC-spec-structure-no-remap-tooling, AC-spec-structure-overlap-surfaced, AC-spec-structure-presentation-routed, AC-spec-structure-shared-neutral-flagged, AC-spec-structure-supplement-delta-only, AC-spec-structure-triage-announced, AC-spec-structure-update-in-place, FR-spec-structure-design-baseline, FR-spec-structure-existing-scan, FR-spec-structure-lane-context, FR-spec-structure-manifestation-routing, FR-spec-structure-overlap-check, FR-spec-structure-shared-delta-contract, FR-spec-structure-shared-neutral, FR-spec-structure-triage-classification, NFR-spec-structure-harness-neutral, NFR-spec-structure-prevention-first]
 ---
 # Structural Spec-Graph Validation — CLI Test Plan
 
@@ -29,6 +29,8 @@ The anchor regression is the **coffee-shop case**: a request that is the present
 | AC-spec-structure-presentation-routed | TC-spec-structure-presentation-routed | manual | Not started |
 | AC-spec-structure-overlap-surfaced | TC-spec-structure-overlap-surfaced | manual | Not started |
 | AC-spec-structure-shared-neutral-flagged | TC-spec-structure-shared-neutral | auto | Not started |
+| AC-spec-structure-supplement-delta-only | TC-spec-structure-supplement-delta | manual | Not started |
+| AC-spec-structure-design-delta-from-baseline | TC-spec-structure-design-delta-baseline | manual | Not started |
 | AC-spec-structure-lane-context-loaded | TC-spec-structure-lane-context | manual | Not started |
 | AC-spec-structure-no-remap-tooling | TC-spec-structure-no-remap-tooling | auto | Not started |
 
@@ -58,6 +60,16 @@ Fixture has `product/ordering.md` covering retrieve-menu/build-cart/submit. Seed
 > Covers `AC-spec-structure-shared-neutral-flagged`, `FR-spec-structure-shared-neutral`.
 Reuses the lane-discipline `content-platform/` fixture (a top-level product spec specifying single-platform behavior). Run `audit-structure.sh`.
 - **Expect**: exit 1 — the mis-placed shared spec is flagged by the deterministic content-class backstop. (This AC's *routing* response is verified by the manual cases; its *detection* is the shared auto backstop, cross-referenced to `../../qa/cli/lane-discipline.md` → `TC-lane-discipline-content-platform`.)
+
+### TC-spec-structure-supplement-delta (manual)
+> Covers `AC-spec-structure-supplement-delta-only`, `FR-spec-structure-shared-delta-contract`.
+Run a kickoff that produces a `product/<platform>/<feature>.md` supplement for a feature with an existing shared spec.
+- **Expect**: the supplement references the shared spec and states only new/changed platform behavior; it does not restate shared requirements, shared ACs, or shared prose. A supplement that copies shared content is flagged and stripped.
+
+### TC-spec-structure-design-delta-baseline (manual)
+> Covers `AC-spec-structure-design-delta-from-baseline`, `FR-spec-structure-design-baseline`.
+Fixture has a shared design baseline in `design/` (brand tokens + primitive contract). Run a kickoff that produces a platform design spec.
+- **Expect**: the platform design spec references the baseline's tokens and primitives and specifies only divergence; a delta that re-defines tokens or re-specifies primitives covered by the baseline is flagged and pointed at the baseline. Also verify the baseline-first rule: a kickoff introducing reusable tokens with no existing baseline creates the shared baseline before the platform deltas.
 
 ### TC-spec-structure-lane-context (manual / harness-neutral)
 > Covers `AC-spec-structure-lane-context-loaded`, `FR-spec-structure-lane-context`, `NFR-spec-structure-harness-neutral`.

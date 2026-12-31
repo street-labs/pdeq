@@ -1,6 +1,6 @@
 ---
-product-hash: ab43c53071e9fb63ce559ec4715c26dd27c0fa60cd08dc21e9efdd44cbf242a7
-product-slugs: [AC-code-mapping-acknowledged-unimplemented, AC-code-mapping-audit-speed, AC-code-mapping-deterministic-output, AC-code-mapping-escape-hatch, AC-code-mapping-index-drops-removed, AC-code-mapping-index-reflects-markers, AC-code-mapping-index-stage-preserves-unstaged, AC-code-mapping-marker-scope-enforced, AC-code-mapping-marker-syntax-per-type, AC-code-mapping-multi-slug-counted, AC-code-mapping-near-match-rejected, AC-code-mapping-orphan-marker-rejected, AC-code-mapping-planned-paths-living, AC-code-mapping-qa-pass-without-evidence-rejected, AC-code-mapping-retirement-blocks, AC-code-mapping-stale-planned-path-rejected, AC-code-mapping-uncovered-blocks, AC-code-mapping-uncovered-warns, FR-code-mapping-acknowledged-unimplemented, FR-code-mapping-audit-coverage, FR-code-mapping-audit-coverage-blocks, FR-code-mapping-audit-coverage-grace, FR-code-mapping-audit-escape-hatch, FR-code-mapping-audit-qa-status-evidence, FR-code-mapping-audit-scan, FR-code-mapping-audit-validates-path, FR-code-mapping-audit-validates-slug, FR-code-mapping-index-code-locations, FR-code-mapping-index-populated, FR-code-mapping-index-removes-stale, FR-code-mapping-marker-language, FR-code-mapping-marker-multi, FR-code-mapping-marker-presence, FR-code-mapping-marker-retirement-blocks, FR-code-mapping-marker-scope, FR-code-mapping-marker-slug-reference, FR-code-mapping-planned-paths, FR-code-mapping-planned-paths-living, FR-code-mapping-planned-paths-per-platform, NFR-code-mapping-audit-speed, NFR-code-mapping-determinism, NFR-code-mapping-precision, NFR-code-mapping-review-cost]
+product-hash: 807611e42cf5a18ab1e1c3c0d5d9ed1ae060e11e2e117e8536b44e0707cd6ac5
+product-slugs: [AC-code-mapping-acknowledged-unimplemented, AC-code-mapping-audit-speed, AC-code-mapping-deterministic-output, AC-code-mapping-escape-hatch, AC-code-mapping-grace-spec-touching, AC-code-mapping-index-drops-removed, AC-code-mapping-index-reflects-markers, AC-code-mapping-index-stage-preserves-unstaged, AC-code-mapping-marker-scope-enforced, AC-code-mapping-marker-syntax-per-type, AC-code-mapping-multi-slug-counted, AC-code-mapping-near-match-rejected, AC-code-mapping-orphan-marker-rejected, AC-code-mapping-planned-paths-living, AC-code-mapping-qa-pass-without-evidence-rejected, AC-code-mapping-retirement-blocks, AC-code-mapping-spec-only-stamped, AC-code-mapping-stale-planned-path-rejected, AC-code-mapping-uncovered-blocks, AC-code-mapping-uncovered-warns, FR-code-mapping-acknowledged-unimplemented, FR-code-mapping-audit-coverage, FR-code-mapping-audit-coverage-blocks, FR-code-mapping-audit-coverage-grace, FR-code-mapping-audit-escape-hatch, FR-code-mapping-audit-qa-status-evidence, FR-code-mapping-audit-scan, FR-code-mapping-audit-validates-path, FR-code-mapping-audit-validates-slug, FR-code-mapping-grace-spec-touching, FR-code-mapping-index-code-locations, FR-code-mapping-index-populated, FR-code-mapping-index-removes-stale, FR-code-mapping-marker-language, FR-code-mapping-marker-multi, FR-code-mapping-marker-presence, FR-code-mapping-marker-retirement-blocks, FR-code-mapping-marker-scope, FR-code-mapping-marker-slug-reference, FR-code-mapping-planned-paths, FR-code-mapping-planned-paths-living, FR-code-mapping-planned-paths-per-platform, FR-code-mapping-spec-only-unimplemented, NFR-code-mapping-audit-speed, NFR-code-mapping-determinism, NFR-code-mapping-precision, NFR-code-mapping-review-cost]
 ---
 # Requirement ↔ Code Mapping — CLI Test Plan
 
@@ -118,6 +118,8 @@ All test cases in this plan are `[auto]` — the feature has no judgment-based b
 | `AC-code-mapping-audit-speed` | `TC-code-mapping-audit-under-2s` | Not started |
 | `AC-code-mapping-deterministic-output` | `TC-code-mapping-deterministic-two-runs` | Not started |
 | `AC-code-mapping-retirement-blocks` | `TC-code-mapping-retirement-blocks` | Not started |
+| `AC-code-mapping-grace-spec-touching` | `TC-code-mapping-grace-spec-touch` | Not started |
+| `AC-code-mapping-spec-only-stamped` | `TC-code-mapping-spec-only-unimplemented` | Not started |
 
 Additional infrastructure tests (not tied to a single requirement):
 
@@ -519,3 +521,15 @@ Probes the core marker-detection logic in isolation from the rest of the audit.
 - **Existing audit phases 1–4** must keep passing exactly as before. The harness runs the full audit on the current pdeq repo before and after the extension lands; output must differ only by the addition of phase-5–9 lines and the Code column in `index.md`.
 - **Migrations pre-commit gate (`audit-migrations.sh`)** is unrelated but shares the commit-msg hook chain. A smoke test runs both hooks in sequence on a realistic fixture to confirm no interference.
 - **`/pdeq-kickoff` flow** — after PDEQ-srrrdnzx lands, `/pdeq-kickoff` emits a Code Map section. Regression: run `/pdeq-kickoff` on a throwaway feature, audit, confirm green.
+
+## Spec-Only PR Rules (added with the shared/delta docs feature)
+
+### TC-code-mapping-grace-spec-touch (manual)
+> Covers `AC-code-mapping-grace-spec-touching`, `FR-code-mapping-grace-spec-touching`.
+Use the `grace-at-*` git fixture pattern: add `FR-ex-one` to a product spec, commit, then make two commits that touch only unrelated files. Run `audit-traceability.sh` after each.
+- **Expect**: the grace counter for `FR-ex-one` advances only on the commit touching the product spec (reads 1/5, stays 1/5), not on unrelated commits.
+
+### TC-code-mapping-spec-only-unimplemented (manual)
+> Covers `AC-code-mapping-spec-only-stamped`, `FR-code-mapping-spec-only-unimplemented`.
+Run a spec-only kickoff (markdown only, no code). Inspect the new engineering spec's Code Map and run `audit-traceability.sh`.
+- **Expect**: every new Code Map row carries Status `unimplemented` from the first commit, and the audit passes with no coverage warnings for those rows.

@@ -1,6 +1,6 @@
 ---
-product-hash: ab43c53071e9fb63ce559ec4715c26dd27c0fa60cd08dc21e9efdd44cbf242a7
-product-slugs: [AC-code-mapping-acknowledged-unimplemented, AC-code-mapping-audit-speed, AC-code-mapping-deterministic-output, AC-code-mapping-escape-hatch, AC-code-mapping-index-drops-removed, AC-code-mapping-index-reflects-markers, AC-code-mapping-index-stage-preserves-unstaged, AC-code-mapping-marker-scope-enforced, AC-code-mapping-marker-syntax-per-type, AC-code-mapping-multi-slug-counted, AC-code-mapping-near-match-rejected, AC-code-mapping-orphan-marker-rejected, AC-code-mapping-planned-paths-living, AC-code-mapping-qa-pass-without-evidence-rejected, AC-code-mapping-retirement-blocks, AC-code-mapping-stale-planned-path-rejected, AC-code-mapping-uncovered-blocks, AC-code-mapping-uncovered-warns, FR-code-mapping-acknowledged-unimplemented, FR-code-mapping-audit-coverage, FR-code-mapping-audit-coverage-blocks, FR-code-mapping-audit-coverage-grace, FR-code-mapping-audit-escape-hatch, FR-code-mapping-audit-qa-status-evidence, FR-code-mapping-audit-scan, FR-code-mapping-audit-validates-path, FR-code-mapping-audit-validates-slug, FR-code-mapping-index-code-locations, FR-code-mapping-index-populated, FR-code-mapping-index-removes-stale, FR-code-mapping-marker-language, FR-code-mapping-marker-multi, FR-code-mapping-marker-presence, FR-code-mapping-marker-retirement-blocks, FR-code-mapping-marker-scope, FR-code-mapping-marker-slug-reference, FR-code-mapping-planned-paths, FR-code-mapping-planned-paths-living, FR-code-mapping-planned-paths-per-platform, NFR-code-mapping-audit-speed, NFR-code-mapping-determinism, NFR-code-mapping-precision, NFR-code-mapping-review-cost]
+product-hash: 807611e42cf5a18ab1e1c3c0d5d9ed1ae060e11e2e117e8536b44e0707cd6ac5
+product-slugs: [AC-code-mapping-acknowledged-unimplemented, AC-code-mapping-audit-speed, AC-code-mapping-deterministic-output, AC-code-mapping-escape-hatch, AC-code-mapping-grace-spec-touching, AC-code-mapping-index-drops-removed, AC-code-mapping-index-reflects-markers, AC-code-mapping-index-stage-preserves-unstaged, AC-code-mapping-marker-scope-enforced, AC-code-mapping-marker-syntax-per-type, AC-code-mapping-multi-slug-counted, AC-code-mapping-near-match-rejected, AC-code-mapping-orphan-marker-rejected, AC-code-mapping-planned-paths-living, AC-code-mapping-qa-pass-without-evidence-rejected, AC-code-mapping-retirement-blocks, AC-code-mapping-spec-only-stamped, AC-code-mapping-stale-planned-path-rejected, AC-code-mapping-uncovered-blocks, AC-code-mapping-uncovered-warns, FR-code-mapping-acknowledged-unimplemented, FR-code-mapping-audit-coverage, FR-code-mapping-audit-coverage-blocks, FR-code-mapping-audit-coverage-grace, FR-code-mapping-audit-escape-hatch, FR-code-mapping-audit-qa-status-evidence, FR-code-mapping-audit-scan, FR-code-mapping-audit-validates-path, FR-code-mapping-audit-validates-slug, FR-code-mapping-grace-spec-touching, FR-code-mapping-index-code-locations, FR-code-mapping-index-populated, FR-code-mapping-index-removes-stale, FR-code-mapping-marker-language, FR-code-mapping-marker-multi, FR-code-mapping-marker-presence, FR-code-mapping-marker-retirement-blocks, FR-code-mapping-marker-scope, FR-code-mapping-marker-slug-reference, FR-code-mapping-planned-paths, FR-code-mapping-planned-paths-living, FR-code-mapping-planned-paths-per-platform, FR-code-mapping-spec-only-unimplemented, NFR-code-mapping-audit-speed, NFR-code-mapping-determinism, NFR-code-mapping-precision, NFR-code-mapping-review-cost]
 ---
 # Requirement ↔ Code Mapping — CLI Technical Spec
 
@@ -138,6 +138,14 @@ Edge cases:
 - **First-introduction commit not made** — if the slug is being added in the commit currently being scanned, `intro_commit(S)` is that commit itself and `delta(S) = 0`. The grace is full, as intended.
 
 Satisfies `FR-code-mapping-audit-coverage-grace`.
+
+### Grace semantics for spec-only PRs (`FR-code-mapping-grace-spec-touching`, `FR-code-mapping-spec-only-unimplemented`)
+
+Because grace counts commits touching the product spec file, a **spec-only PR** (kickoff or re-spec: markdown changes, no code) burns one grace commit per review round or rebase cycle that touches the spec, with no code ever landing to mark. A multi-round review can therefore exhaust all 5 grace commits mid-PR even though the author has done nothing wrong — the PR #754 failure mode this rule prevents.
+
+The workflow rule: on a spec-only PR, **stamp every new Code Map row `unimplemented` from the first commit, never `planned`**. An `unimplemented` row is the `FR-code-mapping-acknowledged-unimplemented` escape hatch — it is exempt from coverage warnings and blocks regardless of grace state. Rows flip to `planned` (or `implemented` + markers) in the PR that starts the feature's implementation. The kickoff prompt (engineering step) instructs this directly; `grace_delta` needs no change, since the rule operates through the existing Status vocabulary.
+
+Satisfies `FR-code-mapping-grace-spec-touching` (the grace window's spec-touching measurement is exactly the algorithm above) and `FR-code-mapping-spec-only-unimplemented` (a workflow convention, verified by QA checklist — `AC-code-mapping-grace-spec-touching`, `AC-code-mapping-spec-only-stamped`).
 
 ### Escape hatch
 
@@ -395,6 +403,8 @@ Authoritative planned code locations for every FR defined in `product/code-mappi
 | FR-code-mapping-audit-coverage | scripts/audit-traceability.sh:check_coverage | planned |
 | FR-code-mapping-audit-coverage-blocks | scripts/audit-traceability.sh:check_coverage | planned |
 | FR-code-mapping-audit-coverage-grace | scripts/audit-traceability.sh:grace_delta | planned |
+| FR-code-mapping-grace-spec-touching | scripts/audit-traceability.sh:grace_delta (existing spec-touching measurement) | planned |
+| FR-code-mapping-spec-only-unimplemented | pdeq-rules/commands/pdeq-kickoff.md (engineering step, stamp rule) | planned |
 | FR-code-mapping-audit-escape-hatch | scripts/audit-traceability.sh:main (PDEQ_ALLOW_DRIFT handling) | planned |
 | FR-code-mapping-audit-qa-status-evidence | scripts/audit-traceability.sh:check_qa_status_integrity | implemented |
 | FR-code-mapping-index-code-locations | scripts/audit-traceability.sh:rewrite_index_code_column; index.md | planned |
